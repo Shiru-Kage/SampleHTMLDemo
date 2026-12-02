@@ -1,0 +1,488 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate CSS Master Reference 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;700&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> 
+	<!--This link imports the library font-Awsome Reference(https://www.w3schools.com/icons/fontawesome_icons_intro.asp)-->
+	
+	
+	<!--Note my example is using internal CSS so you guys can see it clearly. Use external CSS which is much better-->
+	<!--Having it on external CSS also means you can see the code clearer by enabling the CSS language of the file-->
+    <style> 
+        /* 1. GLOBAL SYSTEM */ /*This part of the code is to define the values as global variables which can be later on called*/
+        :root {
+            --primary: #10b981;
+            --secondary: #38bdf8;
+            --bg-dark: #020617;
+            --bg-panel: #0f172a;
+            --bg-code: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 80px;
+            padding: 80px 20px;
+        }
+
+        /* 2. SLIDE ARCHITECTURE */
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: var(--bg-panel);
+            border-radius: 20px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Decorative background accents */
+        .slide-container::before {
+            content: ''; position: absolute; top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .slide-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-main);
+            border-left: 8px solid var(--primary);
+            padding-left: 20px;
+            line-height: 1;
+        }
+
+        .slide-description {
+            font-size: 20px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 900px;
+            line-height: 1.6;
+        }
+
+        /* 3. THE SPLIT VIEW: CODE vs PREVIEW */
+        .split-view {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            flex-grow: 1;
+        }
+
+        .code-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .code-window {
+            background-color: var(--bg-code);
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Azeret Mono', monospace;
+            font-size: 16px;
+            line-height: 1.5;
+            border: 1px solid #334155;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .code-window::after {
+            content: "CSS SYNTAX"; 
+            position: absolute; /*If you change this to relative or fixed you'll see the text no longer displays relative to the parent*/
+			top: 10px; 
+			right: 15px;
+            font-size: 10px; 
+			color: var(--text-muted); 
+			font-weight: 700; 
+			letter-spacing: 1px;
+        }
+
+        .preview-section {
+            background: #ffffff;
+            border-radius: 15px;
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+            min-height: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: auto;
+        }
+
+        .preview-section::after {
+            content: "VISUAL RESULT";
+            position: absolute; top: 10px; right: 15px;
+            font-size: 10px; 
+			color: #94a3b8; 
+			font-weight: 700; 
+			letter-spacing: 1px;
+        }
+
+        /* Syntax Highlighting */
+        .s-sel { color: #f87171; } /* Selector */
+        .s-prop { color: #38bdf8; } /* Property */
+        .s-val { color: #fbbf24; } /* Value */
+        .s-com { color: #64748b; font-style: italic; } /* Comment */
+
+        /* 4. UTILITIES */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .table-view {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .table-view th, .table-view td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #334155;
+        }
+        .table-view th { color: var(--primary); font-family: 'Poppins'; text-transform: uppercase; font-size: 14px; }
+
+        /* Title Slide Custom */
+        .hero-slide { text-align: center; justify-content: center; align-items: center; }
+        .hero-slide h1 { font-size: 100px; color: var(--primary); margin-bottom: 20px; }
+        .hero-slide p { font-size: 32px; color: var(--text-muted); max-width: 800px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: INTRO -->
+    <div class="slide-container hero-slide">
+        <h1>CSS Reference</h1>
+        <p>The definitive guide from beginner foundations to advanced architecture. Based on W3C standards.</p>
+        <div style="margin-top: 40px; font-size: 18px; color: var(--secondary);">Scroll down to begin <i class="fa fa-arrow-down"></i></div>
+	<!--The class fa in CSS is the primary prefix class used by the Font Awesome (https://fontawesome.com) icon library. 
+	When you use Font Awesome, you apply specific classes to an HTML element (usually an <i> or <span> tag) to display an icon. -->
+    </div>
+
+    <!-- SLIDE 2: SELECTORS -->
+    <div class="slide-container">
+        <div class="badge">Level 1: The Basics</div>
+        <h2 class="slide-title">Selectors: How to Target</h2>
+        <p class="slide-description">To style an element, you must first "Select" it. You can target by tag name, class name (.), or ID (#).</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-com">/* Element Selector */</span><br>
+                    <span class="s-sel">h1</span> { <span class="s-prop">color</span>: <span class="s-val">navy</span>; }<br><br>
+                    <span class="s-com">/* Class Selector (Reuseable) */</span><br>
+                    <span class="s-sel">.highlight</span> { <span class="s-prop">background</span>: <span class="s-val">yellow</span>; }<br><br>
+                    <span class="s-com">/* ID Selector (Unique) */</span><br>
+                    <span class="s-sel">#main-btn</span> { <span class="s-prop">border-radius</span>: <span class="s-val">20px</span>; }
+                </div>
+                <table class="table-view">
+                    <tr><th>Type</th><th>Syntax</th><th>Usage</th></tr>
+                    <tr><td>Element</td><td><code>p</code></td><td>All paragraphs</td></tr>
+                    <tr><td>Class</td><td><code>.btn</code></td><td>Multiple items</td></tr>
+                    <tr><td>ID</td><td><code>#top</code></td><td>One specific item</td></tr>
+                </table>
+            </div>
+            <div class="preview-section" style="flex-direction: column; gap: 10px;">
+                <h1 style="color: #000080; margin: 0;">Heading One</h1>
+                <p style="background: yellow; padding: 5px;">This text is highlighted.</p>
+                <button style="border-radius: 20px; padding: 10px 20px; background: #1e293b; color: white; border: none; cursor: pointer;">Unique Button</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: BOX MODEL -->
+    <div class="slide-container">
+        <div class="badge">Level 1: Foundation</div>
+        <h2 class="slide-title">The Box Model: Layout Physics</h2>
+        <p class="slide-description">Every element is a box. Spacing is divided into Margin (outside gap), Border (the edge), and Padding (inside gap).</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-sel">.pizza-box</span> {<br>
+                    &nbsp;&nbsp;<span class="s-prop">width</span>: <span class="s-val">250px</span>;<br> 
+					<!--&nbsp; just creates an indented space-->
+                    &nbsp;&nbsp;<span class="s-prop">padding</span>: <span class="s-val">20px</span>; <span class="s-com">/* Space inside */</span><br>
+                    &nbsp;&nbsp;<span class="s-prop">border</span>: <span class="s-val">5px solid #333</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">margin</span>: <span class="s-val">30px</span>; <span class="s-com">/* Space outside */</span><br>
+                    &nbsp;&nbsp;<span class="s-prop">box-sizing</span>: <span class="s-val">border-box</span>;<br>
+                    }
+                </div>
+                <p style="color: var(--text-muted); font-size: 14px;"><b>Pro Tip:</b> Always use <code>border-box</code> so padding doesn't accidentally make your element wider than you intended.</p>
+            </div>
+            <div class="preview-section" style="background: #f1f5f9;">
+                <div style="border: 2px dashed #cbd5e1; padding: 30px;">
+                    <div style="width: 200px; padding: 20px; border: 5px solid #333; background: #10b981; color: white; text-align: center;">
+                        I am the Box
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: TEXT & FONTS -->
+    <div class="slide-container">
+        <div class="badge">Level 2: Typography</div>
+        <h2 class="slide-title">Text & Font Properties</h2>
+        <p class="slide-description">Typography defines the "feel" of your site. Use relative units like <code>rem</code> for better accessibility.</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-sel">p</span> {<br>
+                    &nbsp;&nbsp;<span class="s-prop">font-family</span>: <span class="s-val">'Poppins', sans-serif</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">font-size</span>: <span class="s-val">1.1rem</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">line-height</span>: <span class="s-val">1.6</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">text-align</span>: <span class="s-val">justify</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">text-transform</span>: <span class="s-val">capitalize</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">letter-spacing</span>: <span class="s-val">1px</span>;<br>
+                    }
+                </div>
+            </div>
+            <div class="preview-section">
+                <div style="max-width: 300px; font-family: 'Poppins', sans-serif; font-size: 1.1rem; line-height: 1.6; text-align: justify; letter-spacing: 1px; color: #334155;">
+                    The quick brown fox jumps over the lazy dog. Typography is the art and technique of arranging type to make written language legible, readable and appealing.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: BACKGROUNDS & COLORS -->
+    <div class="slide-container">
+        <div class="badge">Level 2: Visuals</div>
+        <h2 class="slide-title">Colors & Backgrounds</h2>
+        <p class="slide-description">CSS supports Colors, Images, and Gradients as backgrounds. Use transparency (RGBA) to create modern overlays.</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-sel">.card</span> {<br>
+                    &nbsp;&nbsp;<span class="s-prop">background</span>: <span class="s-val">linear-gradient(to right, #10b981, #38bdf8)</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">color</span>: <span class="s-val">white</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">box-shadow</span>: <span class="s-val">0 10px 20px rgba(0,0,0,0.2)</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">border-radius</span>: <span class="s-val">15px</span>;<br>
+                    }
+                </div>
+            </div>
+            <div class="preview-section" style="background: #f8fafc;">
+                <div style="width: 300px; height: 180px; background: linear-gradient(to right, #10b981, #38bdf8); border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 20px;">
+                    Modern Gradient
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: DISPLAY & POSITION -->
+    <div class="slide-container">
+        <div class="badge">Level 3: Positioning</div>
+        <h2 class="slide-title">Positioning & Layers</h2>
+        <p class="slide-description">Break items out of the "Normal Flow." Use <code>absolute</code> for overlays and <code>sticky</code> for persistent navbars.</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-sel">.parent</span> { <span class="s-prop">position</span>: <span class="s-val">relative</span>; }<br>
+                    <span class="s-sel">.badge</span> {<br>
+                    &nbsp;&nbsp;<span class="s-prop">position</span>: <span class="s-val">absolute</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">top</span>: <span class="s-val">-10px</span>; <span class="s-prop">right</span>: <span class="s-val">-10px</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">z-index</span>: <span class="s-val">10</span>;<br>
+                    }
+                </div>
+                <table class="table-view">
+                    <tr><th>Mode</th><th>Behavior</th></tr>
+                    <tr><td>Relative</td><td>Maintains spot, but acts as a container.</td></tr>
+                    <tr><td>Absolute</td><td>Moves relative to the Parent.</td></tr>
+                    <tr><td>Fixed</td><td>Moves relative to the Browser Window.</td></tr>
+                    <tr><td>Sticky</td><td>Scrolls until it hits a boundary.</td></tr>
+                </table>
+            </div>
+            <div class="preview-section" style="background: #e2e8f0;">
+                <div style="position: relative; width: 150px; height: 150px; background: white; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    Card
+                    <div style="position: absolute; top: -10px; right: -10px; background: #f87171; color: white; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;">New!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: FLEXBOX -->
+    <div class="slide-container">
+        <div class="badge">Level 3: Layout Engines</div>
+        <h2 class="slide-title">Flexbox: One-Dimensional Power</h2>
+        <p class="slide-description">The industry standard for aligning items in rows or columns. It automatically handles spacing and centering.</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-sel">.container</span> {<br>
+                    &nbsp;&nbsp;<span class="s-prop">display</span>: <span class="s-val">flex</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">justify-content</span>: <span class="s-val">space-between</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">align-items</span>: <span class="s-val">center</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">gap</span>: <span class="s-val">20px</span>;<br>
+                    }
+                </div>
+            </div>
+            <div class="preview-section" style="background: #f1f5f9;">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 400px; background: white; padding: 20px; border-radius: 10px; border: 1px solid #cbd5e1;">
+                    <div style="width: 50px; height: 50px; background: #38bdf8; border-radius: 5px;"></div>
+                    <div style="width: 50px; height: 50px; background: #10b981; border-radius: 5px;"></div>
+                    <div style="width: 50px; height: 50px; background: #fbbf24; border-radius: 5px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: GRID -->
+    <div class="slide-container">
+        <div class="badge">Level 4: Master Layout</div>
+        <h2 class="slide-title">CSS Grid: Two-Dimensional Control</h2>
+        <p class="slide-description">Grid handles Rows and Columns at the same time. Perfect for complex architectural page layouts.</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-sel">.layout</span> {<br>
+                    &nbsp;&nbsp;<span class="s-prop">display</span>: <span class="s-val">grid</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">grid-template-columns</span>: <span class="s-val">1fr 1fr</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">gap</span>: <span class="s-val">10px</span>;<br>
+                    }
+                    <span class="s-sel">.header</span> { <span class="s-prop">grid-column</span>: <span class="s-val">span 2</span>; }
+                </div>
+            </div>
+            <div class="preview-section" style="background: #f1f5f9;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 400px;">
+                    <div style="grid-column: span 2; height: 40px; background: #334155; border-radius: 5px; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px;">Header</div>
+                    <div style="height: 100px; background: #10b981; border-radius: 5px;"></div>
+                    <div style="height: 100px; background: #38bdf8; border-radius: 5px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: TRANSITIONS & ANIMATIONS -->
+    <div class="slide-container">
+        <div class="badge">Level 4: Motion</div>
+        <h2 class="slide-title">Transitions & Hover States</h2>
+        <p class="slide-description">Make your site feel "alive" by smoothly animating changes between states (like mouse hovers).</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-sel">.btn</span> {<br>
+                    &nbsp;&nbsp;<span class="s-prop">transition</span>: <span class="s-val">0.3s ease-in-out</span>;<br>
+                    }<br>
+                    <span class="s-sel">.btn:hover</span> {<br>
+                    &nbsp;&nbsp;<span class="s-prop">transform</span>: <span class="s-val">scale(1.1) translateY(-5px)</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">background</span>: <span class="s-val">#10b981</span>;<br>
+                    }
+                </div>
+            </div>
+            <div class="preview-section">
+                <style>
+                    .hover-demo {
+                        padding: 15px 30px;
+                        background: #1e293b;
+                        color: white;
+                        border-radius: 10px;
+                        border: none;
+                        cursor: pointer;
+                        font-weight: bold;
+                        transition: 0.3s ease-in-out;
+                    }
+                    .hover-demo:hover {
+                        transform: scale(1.1) translateY(-5px);
+                        background: #10b981;
+                        box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+                    }
+                </style>
+                <button class="hover-demo">Hover Over Me</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: ADVANCED LOGIC & MATH -->
+    <div class="slide-container">
+        <div class="badge">Level 5: Architecture</div>
+        <h2 class="slide-title">Logic: Math & Variables</h2>
+        <p class="slide-description">Modern CSS can do math and use "Global Variables" to make theming incredibly easy.</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-com">/* Global Variables */</span><br>
+                    <span class="s-sel">:root</span> { <span class="s-prop">--main</span>: <span class="s-val">#10b981</span>; }<br><br>
+                    <span class="s-com">/* Calculation & Clamping */</span><br>
+                    <span class="s-sel">.box</span> {<br>
+                    &nbsp;&nbsp;<span class="s-prop">width</span>: <span class="s-val">calc(100% - 40px)</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">font-size</span>: <span class="s-val">clamp(1rem, 5vw, 2rem)</span>;<br>
+                    &nbsp;&nbsp;<span class="s-prop">color</span>: <span class="s-val">var(--main)</span>;<br>
+                    }
+                </div>
+            </div>
+            <div class="preview-section" style="flex-direction: column;">
+                <p style="font-size: clamp(1rem, 5vw, 2rem); color: #10b981; font-weight: bold; text-align: center;">Fluid Typography<br>(Resize Browser to see effect)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: RESPONSIVE DESIGN -->
+    <div class="slide-container">
+        <div class="badge">Level 5: Accessibility</div>
+        <h2 class="slide-title">Responsive: Media Queries</h2>
+        <p class="slide-description">Tell your site how to adapt to different devices. If the screen is small (mobile), stack items vertically.</p>
+        <div class="split-view">
+            <div class="code-section">
+                <div class="code-window">
+                    <span class="s-com">/* Desktop Mode */</span><br>
+                    <span class="s-sel">.container</span> { <span class="s-prop">display</span>: <span class="s-val">flex</span>; }<br><br>
+                    <span class="s-com">/* Mobile Mode (Width < 600px) */</span><br>
+                    <span class="s-sel">@media</span> (max-width: 600px) {<br>
+                    &nbsp;&nbsp;<span class="s-sel">.container</span> { <span class="s-prop">flex-direction</span>: <span class="s-val">column</span>; }<br>
+                    }
+                </div>
+            </div>
+            <div class="preview-section" style="background: #f1f5f9;">
+                <div style="display: flex; gap: 10px; border: 2px solid #cbd5e1; padding: 20px; border-radius: 10px; align-items: center;">
+                    <i class="fa fa-desktop" style="font-size: 40px; color: #334155;"></i>
+                    <i class="fa fa-arrow-right" style="color: #94a3b8;"></i>
+                    <i class="fa fa-mobile" style="font-size: 30px; color: #334155;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: CONCLUSION -->
+    <div class="slide-container hero-slide">
+        <div class="badge">End of Slides</div>
+        <h2 class="slide-title" style="border:none; text-align:center;">Any Questions?</h2>
+        <p>This reference covers the primary syntax used in 90% of modern web development. Keep practicing, keep styling, and keep building.</p>
+        <div style="margin-top: 50px; display: flex; gap: 20px;">
+            <div style="background: var(--bg-code); padding: 20px; border-radius: 10px; font-size: 14px; text-align: left; border: 1px solid #334155;">
+                <b>Resources:</b><br>
+                • W3Schools CSS Reference<br>
+                • MDN Web Docs<br>
+                • CSS-Tricks
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
